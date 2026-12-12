@@ -1,0 +1,2574 @@
+/* =========================================
+   SABIR.DEV — ROBOTICS LAB
+========================================= */
+
+.robot-lab {
+
+    --armor-light: #77758e;
+    --armor-medium: #444257;
+    --armor-dark: #242333;
+    --armor-edge: #191824;
+
+    --joint: #151420;
+
+    --reactor-bg: #080b19;
+
+    --robot-purple: #a78bfa;
+    --robot-cyan: #67e8f9;
+
+    --robot-border: rgba(196,181,253,0.28);
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    padding: 130px 5% 110px;
+
+    background: var(--bg-secondary);
+
+}
+
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+html[data-theme="light"] .robot-lab {
+
+    --armor-light: #ffffff;
+    --armor-medium: #dcdce9;
+    --armor-dark: #a7a5bc;
+    --armor-edge: #85839a;
+
+    --joint: #4c4963;
+
+    --reactor-bg: #121326;
+
+    --robot-purple: #a78bfa;
+
+    --robot-border: rgba(109,40,217,0.25);
+
+}
+
+
+/* =========================================
+   LAB BACKGROUND
+========================================= */
+
+.lab-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background-image:
+
+        linear-gradient(
+            var(--border) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            var(--border) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+    opacity: 0.25;
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 20%,
+        transparent 80%
+    );
+
+}
+
+.lab-ambient {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 72% 50%,
+            rgba(139,92,246,0.18),
+            transparent 48%
+        ),
+
+        radial-gradient(
+            ellipse at 20% 55%,
+            rgba(99,102,241,0.12),
+            transparent 40%
+        );
+
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.lab-heading {
+
+    max-width: 1100px;
+
+    margin: 0 auto 75px;
+
+    text-align: center;
+
+}
+
+.lab-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--border-purple);
+
+    border-radius: 100px;
+
+    background: var(--glass);
+
+    font-family: var(--mono);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: var(--purple-light);
+
+    margin-bottom: 25px;
+
+}
+
+.lab-label span {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--purple-light);
+
+    box-shadow: 0 0 12px var(--purple);
+
+}
+
+.lab-heading h2 {
+
+    font-size: clamp(48px, 5.7vw, 92px);
+
+    line-height: 1.05;
+
+    letter-spacing: -0.065em;
+
+    color: var(--text);
+
+}
+
+.lab-heading h2 span {
+
+    background: var(--gradient);
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.lab-heading p {
+
+    max-width: 580px;
+
+    margin: 22px auto 0;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   LABORATORY LAYOUT
+========================================= */
+
+.lab-environment {
+
+    position: relative;
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(45px, 0.2fr)
+        minmax(0, 1.25fr);
+
+    align-items: center;
+
+    min-height: 650px;
+
+}
+
+
+/* =========================================
+   STICKMAN WORKSTATION
+========================================= */
+
+.coder-workstation {
+
+    position: relative;
+
+    min-width: 0;
+
+    width: 100%;
+
+    align-self: center;
+
+}
+
+.coder-svg {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+
+    color: var(--text);
+
+}
+
+.stickman-face {
+
+    fill: var(--bg-secondary);
+
+}
+
+.coder-status {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: var(--purple-light);
+
+    font-family: var(--mono);
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+}
+
+.coder-status span {
+
+    width: 7px;
+    height: 7px;
+
+    background: #34d399;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 9px #34d399;
+
+}
+
+.coder-caption {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-top: 15px;
+
+}
+
+.coder-caption > span {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--border-purple);
+
+    border-radius: 13px;
+
+    background: var(--glass-hover);
+
+    color: var(--purple-light);
+
+    font-family: var(--mono);
+
+    font-size: 14px;
+
+}
+
+.coder-caption strong {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+}
+
+.coder-caption p {
+
+    font-family: var(--mono);
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+
+/* =========================================
+   STICKMAN ANIMATION
+========================================= */
+
+.stickman-head {
+
+    transform-box: fill-box;
+
+    transform-origin: center bottom;
+
+}
+
+.typing-arm-left,
+.typing-arm-right {
+
+    transform-box: fill-box;
+
+    transform-origin: left top;
+
+}
+
+.lab-running .typing-arm-left {
+
+    animation: typeLeft 0.42s ease-in-out infinite;
+
+}
+
+.lab-running .typing-arm-right {
+
+    animation: typeRight 0.42s ease-in-out infinite;
+
+}
+
+.lab-running .stickman-head {
+
+    animation: codingHead 3.5s ease-in-out infinite;
+
+}
+
+.lab-running .computer-cursor {
+
+    animation: codingCursor 1s step-end infinite;
+
+}
+
+@keyframes typeLeft {
+
+    0%, 100% {
+
+        transform: rotate(0deg);
+
+    }
+
+    50% {
+
+        transform: rotate(-4deg);
+
+    }
+
+}
+
+@keyframes typeRight {
+
+    0%, 100% {
+
+        transform: rotate(-3deg);
+
+    }
+
+    50% {
+
+        transform: rotate(2deg);
+
+    }
+
+}
+
+@keyframes codingHead {
+
+    0%, 100% {
+
+        transform: rotate(0deg);
+
+    }
+
+    50% {
+
+        transform: rotate(4deg);
+
+    }
+
+}
+
+@keyframes codingCursor {
+
+    50% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   ENERGY CONNECTION
+========================================= */
+
+.energy-connection {
+
+    position: relative;
+
+    width: 100%;
+    height: 12px;
+
+    z-index: 1;
+
+}
+
+.energy-wire {
+
+    position: absolute;
+
+    top: 50%;
+    left: -15%;
+
+    width: 130%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #534578,
+        #8b5cf6,
+        #534578
+    );
+
+    border-radius: 50px;
+
+}
+
+.energy-pulse {
+
+    position: absolute;
+
+    top: 3px;
+    left: -10%;
+
+    width: 25%;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #c4b5fd;
+
+    box-shadow:
+        0 0 10px #8b5cf6,
+        0 0 20px #8b5cf6;
+
+    opacity: 0;
+
+}
+
+.lab-running .energy-pulse {
+
+    animation: energyTransfer 1.8s linear infinite;
+
+}
+
+@keyframes energyTransfer {
+
+    0% {
+
+        transform: translateX(0);
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+    }
+
+    80% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: translateX(420%);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   ROBOT STATION
+========================================= */
+
+.robot-station {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 660px;
+
+    justify-self: center;
+
+    container-type: inline-size;
+
+}
+
+.robot {
+
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* =========================================
+   ROBOT ANTENNA
+========================================= */
+
+.robot-antenna {
+
+    position: relative;
+
+    width: 1.3cqw;
+    height: 5cqw;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        var(--armor-dark),
+        var(--armor-light),
+        var(--armor-dark)
+    );
+
+}
+
+.robot-antenna span {
+
+    position: absolute;
+
+    top: -1.5cqw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 3.2cqw;
+    height: 3.2cqw;
+
+    background: #a78bfa;
+
+    border: 2px solid #ddd6fe;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px #8b5cf6,
+        0 0 25px #8b5cf6;
+
+}
+
+
+/* =========================================
+   ROBOT HEAD
+========================================= */
+
+.robot-head {
+
+    position: relative;
+
+    width: 66%;
+
+    padding: 3cqw 3.5cqw 2cqw;
+
+    border-radius: 8cqw;
+
+    background: linear-gradient(
+        145deg,
+        var(--armor-light),
+        var(--armor-medium) 30%,
+        var(--armor-dark) 80%,
+        var(--armor-medium)
+    );
+
+    border: 1px solid var(--robot-border);
+
+    box-shadow:
+        0 1.3cqw 0 var(--armor-edge),
+        0 3cqw 5cqw rgba(0,0,0,0.20),
+        inset 0 2px 2px rgba(255,255,255,0.35);
+
+    z-index: 4;
+
+}
+
+
+/* ROBOT EARS */
+
+.robot-ear {
+
+    position: absolute;
+
+    top: 28%;
+
+    width: 5cqw;
+    height: 45%;
+
+    background: linear-gradient(
+        90deg,
+        var(--armor-dark),
+        var(--armor-light),
+        var(--armor-dark)
+    );
+
+    border-radius: 2cqw;
+
+    z-index: -1;
+
+}
+
+.left-ear {
+
+    left: -3.5cqw;
+
+}
+
+.right-ear {
+
+    right: -3.5cqw;
+
+}
+
+.robot-ear::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0.6cqw;
+    height: 60%;
+
+    top: 20%;
+    left: 45%;
+
+    background: #a78bfa;
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 12px #8b5cf6;
+
+}
+
+
+/* =========================================
+   ROBOT FACE SCREEN
+========================================= */
+
+.robot-face {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 31cqw;
+
+    padding: 3cqw 1cqw;
+
+    border-radius: 5cqw;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #19102c,
+        #070914 85%
+    );
+
+    border: 2px solid #10101c;
+
+    box-shadow:
+        inset 0 0 20px rgba(139,92,246,0.25),
+        inset 0 0 0 1px rgba(167,139,250,0.35),
+        0 0 15px rgba(139,92,246,0.18);
+
+}
+
+.face-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+
+        0deg,
+
+        transparent,
+
+        transparent 3px,
+
+        rgba(167,139,250,0.04) 4px
+
+    );
+
+    pointer-events: none;
+
+}
+
+.face-content {
+
+    position: relative;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #f5f3ff;
+
+}
+
+.face-status {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 1cqw;
+
+    margin-bottom: 1.5cqw;
+
+    color: #86efac;
+
+    font-family: var(--mono);
+
+    font-size: clamp(7px, 1.45cqw, 11px);
+
+    letter-spacing: 1.2px;
+
+}
+
+.face-status span {
+
+    width: 0.9cqw;
+    height: 0.9cqw;
+
+    border-radius: 50%;
+
+    background: #34d399;
+
+    box-shadow: 0 0 8px #34d399;
+
+}
+
+.face-hello {
+
+    color: #c4b5fd;
+
+    font-family: var(--mono);
+
+    font-size: clamp(8px, 1.7cqw, 13px);
+
+    letter-spacing: 2px;
+
+}
+
+.face-name {
+
+    width: fit-content;
+
+    margin: 0.5cqw auto;
+
+    font-size: 9cqw;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.06em;
+
+    color: #f5f3ff;
+
+    text-shadow: 0 0 20px rgba(139,92,246,0.45);
+
+}
+
+.face-name span {
+
+    color: #a78bfa;
+
+}
+
+.face-role {
+
+    font-size: clamp(10px, 2.5cqw, 18px);
+
+    color: #ddd6fe;
+
+    margin-top: 1cqw;
+
+}
+
+.face-location {
+
+    font-family: var(--mono);
+
+    font-size: clamp(8px, 1.7cqw, 12px);
+
+    color: #a5b4fc;
+
+    margin-top: 1.3cqw;
+
+}
+
+.head-indicators {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 1cqw;
+
+    margin-top: 1.5cqw;
+
+}
+
+.head-indicators i {
+
+    width: 1.2cqw;
+    height: 0.55cqw;
+
+    border-radius: 10px;
+
+    background: #a78bfa;
+
+}
+
+
+/* =========================================
+   ROBOT NECK
+========================================= */
+
+.robot-neck {
+
+    width: 23%;
+
+    height: 7cqw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    background: var(--joint);
+
+    z-index: 2;
+
+}
+
+.robot-neck i {
+
+    width: 95%;
+    height: 0.7cqw;
+
+    border-radius: 10px;
+
+    background: var(--armor-light);
+
+}
+
+
+/* =========================================
+   ROBOT BODY
+========================================= */
+
+.robot-body {
+
+    position: relative;
+
+    width: 75%;
+
+    z-index: 3;
+
+}
+
+.robot-chest {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 3cqw 3cqw 2.5cqw;
+
+    background: linear-gradient(
+        135deg,
+        var(--armor-light),
+        var(--armor-medium) 25%,
+        var(--armor-dark) 80%,
+        var(--armor-medium)
+    );
+
+    border: 1px solid var(--robot-border);
+
+    border-radius: 8cqw 8cqw 12cqw 12cqw;
+
+    box-shadow:
+        0 1.3cqw 0 var(--armor-edge),
+        0 2cqw 4cqw rgba(0,0,0,0.2),
+        inset 0 2px 2px rgba(255,255,255,0.3);
+
+}
+
+.chest-header,
+.chest-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 3cqw;
+
+    font-family: var(--mono);
+
+    font-size: clamp(7px, 1.45cqw, 11px);
+
+    letter-spacing: 1px;
+
+    color: #ede9fe;
+
+}
+
+html[data-theme="light"] .chest-header,
+html[data-theme="light"] .chest-footer {
+
+    color: #352752;
+
+}
+
+.chest-header {
+
+    margin-bottom: 2cqw;
+
+}
+
+.chest-footer {
+
+    margin-top: 2cqw;
+
+}
+
+.chest-bars {
+
+    display: flex;
+
+    gap: 0.6cqw;
+
+}
+
+.chest-bars i {
+
+    width: 1.6cqw;
+    height: 0.8cqw;
+
+    border-radius: 4px;
+
+    background: #67e8f9;
+
+    box-shadow: 0 0 5px #22d3ee;
+
+}
+
+
+/* =========================================
+   ROBOT ARMS
+========================================= */
+
+.robot-arm {
+
+    position: absolute;
+
+    top: 6%;
+
+    width: 14%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    z-index: -1;
+
+}
+
+.robot-arm-left {
+
+    left: -14%;
+
+    transform: rotate(5deg);
+
+}
+
+.robot-arm-right {
+
+    right: -14%;
+
+    transform: rotate(-5deg);
+
+}
+
+.robot-shoulder {
+
+    width: 12cqw;
+    height: 13cqw;
+
+    border-radius: 4cqw;
+
+    background: linear-gradient(
+        135deg,
+        var(--armor-light),
+        var(--armor-dark)
+    );
+
+    border: 1px solid var(--robot-border);
+
+    box-shadow: inset 0 2px 2px rgba(255,255,255,0.2);
+
+}
+
+.robot-upper-arm {
+
+    width: 7cqw;
+    height: 15cqw;
+
+    border-radius: 2cqw;
+
+    background: linear-gradient(
+        90deg,
+        var(--armor-dark),
+        var(--armor-light),
+        var(--armor-medium)
+    );
+
+}
+
+.robot-elbow {
+
+    width: 8cqw;
+    height: 8cqw;
+
+    border-radius: 50%;
+
+    background: var(--joint);
+
+    border: 1.5cqw solid var(--armor-medium);
+
+    box-shadow: inset 0 0 8px #8b5cf6;
+
+}
+
+.robot-forearm {
+
+    width: 9cqw;
+    height: 17cqw;
+
+    border-radius: 3cqw;
+
+    background: linear-gradient(
+        90deg,
+        var(--armor-dark),
+        var(--armor-light),
+        var(--armor-medium)
+    );
+
+}
+
+.robot-hand {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 0.7cqw;
+
+    background: var(--joint);
+
+    width: 8cqw;
+    height: 5cqw;
+
+    padding-top: 3cqw;
+
+    border-radius: 2cqw;
+
+}
+
+.robot-hand i {
+
+    width: 1.5cqw;
+    height: 6cqw;
+
+    border-radius: 20px;
+
+    background: var(--armor-medium);
+
+}
+
+.robot-hand i:nth-child(2) {
+
+    height: 7.5cqw;
+
+}
+
+
+/* =========================================
+   SKILL ENERGY REACTOR
+========================================= */
+
+.skill-reactor {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(139,92,246,0.25),
+            transparent 48%
+        ),
+
+        radial-gradient(
+            circle,
+            #13132b,
+            var(--reactor-bg) 75%
+        );
+
+    border: 2px solid rgba(167,139,250,0.55);
+
+    box-shadow:
+
+        inset 0 0 30px rgba(139,92,246,0.3),
+
+        0 0 25px rgba(139,92,246,0.2),
+
+        0 0 0 0.7cqw var(--armor-dark);
+
+}
+
+
+/* ORBIT PATHS */
+
+.orbit-path {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.outer-path {
+
+    width: 81%;
+
+    border: 1px dashed rgba(167,139,250,0.35);
+
+}
+
+.inner-path {
+
+    width: 47%;
+
+    border: 1px solid rgba(103,232,249,0.23);
+
+}
+
+
+/* =========================================
+   CENTRAL REACTOR CORE
+========================================= */
+
+.reactor-core {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 28%;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #382378,
+        #0c0e26
+    );
+
+    box-shadow:
+        0 0 20px rgba(139,92,246,0.55),
+        0 0 40px rgba(103,232,249,0.15);
+
+}
+
+.core-ring {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+}
+
+.ring-one {
+
+    inset: 0;
+
+    background: repeating-conic-gradient(
+
+        #c4b5fd 0deg 8deg,
+
+        transparent 8deg 15deg
+
+    );
+
+    mask: radial-gradient(
+        transparent 60%,
+        black 61%
+    );
+
+}
+
+.ring-two {
+
+    inset: 11%;
+
+    border: 2px dashed #67e8f9;
+
+}
+
+.ring-three {
+
+    inset: 21%;
+
+    border: 2px solid #a78bfa;
+
+    box-shadow:
+
+        0 0 10px #8b5cf6,
+
+        inset 0 0 10px #8b5cf6;
+
+}
+
+.core-center {
+
+    position: absolute;
+
+    inset: 27%;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #e0faff;
+
+    background: radial-gradient(
+        circle,
+        #a78bfa,
+        #5b21b6
+    );
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 18px #8b5cf6;
+
+}
+
+.core-center svg {
+
+    width: 85%;
+    height: 85%;
+
+}
+
+
+/* =========================================
+   TECHNOLOGY ORBITS
+========================================= */
+
+.skill-orbit {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.orbit-item {
+
+    position: absolute;
+
+    width: 16%;
+
+    height: 14%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.orbit-content {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    gap: 0.6cqw;
+
+}
+
+.skill-logo {
+
+    width: 4.8cqw;
+    height: 4.8cqw;
+
+    max-width: 34px;
+    max-height: 34px;
+
+    object-fit: contain;
+
+    display: block;
+
+}
+
+.skill-logo-fallback {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 4.8cqw;
+    height: 4.8cqw;
+
+    border-radius: 0.8cqw;
+
+    background: #31245c;
+
+    color: #ddd6fe;
+
+    font-family: var(--mono);
+
+    font-size: 2cqw;
+
+}
+
+.orbit-content span {
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: clamp(7px, 1.6cqw, 11px);
+
+    font-weight: 500;
+
+    color: #f5f3ff;
+
+    white-space: nowrap;
+
+    line-height: 1;
+
+}
+
+
+/* =========================================
+   ROTATION ANIMATIONS
+========================================= */
+
+.lab-active .outer-orbit {
+
+    animation: orbitForward 42s linear infinite;
+
+}
+
+.lab-active .outer-orbit .orbit-content {
+
+    animation: orbitBackward 42s linear infinite;
+
+}
+
+.lab-active .inner-orbit {
+
+    animation: orbitBackward 30s linear infinite;
+
+}
+
+.lab-active .inner-orbit .orbit-content {
+
+    animation: orbitForward 30s linear infinite;
+
+}
+
+.lab-active .ring-one {
+
+    animation: orbitForward 15s linear infinite;
+
+}
+
+.lab-active .ring-two {
+
+    animation: orbitBackward 12s linear infinite;
+
+}
+
+@keyframes orbitForward {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+@keyframes orbitBackward {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(-360deg);
+
+    }
+
+}
+
+
+/* =========================================
+   ROBOT WAIST AND LEGS
+========================================= */
+
+.robot-waist {
+
+    width: 35%;
+
+    height: 8cqw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    background: var(--joint);
+
+    border-radius: 2cqw;
+
+}
+
+.robot-waist i {
+
+    width: 90%;
+    height: 0.75cqw;
+
+    background: var(--armor-light);
+
+    border-radius: 20px;
+
+}
+
+.robot-legs {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    width: 52%;
+
+}
+
+.robot-leg {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 40%;
+
+}
+
+.robot-knee {
+
+    width: 15cqw;
+    height: 9cqw;
+
+    background: linear-gradient(
+        145deg,
+        var(--armor-light),
+        var(--armor-dark)
+    );
+
+    border-radius: 3cqw;
+
+    border-bottom: 1cqw solid var(--joint);
+
+}
+
+.robot-shin {
+
+    width: 13cqw;
+    height: 12cqw;
+
+    background: linear-gradient(
+        90deg,
+        var(--armor-dark),
+        var(--armor-light),
+        var(--armor-medium)
+    );
+
+    border-radius: 2cqw;
+
+}
+
+.robot-foot {
+
+    width: 20cqw;
+    height: 7cqw;
+
+    border-radius: 5cqw 5cqw 2cqw 2cqw;
+
+    background: linear-gradient(
+        180deg,
+        var(--armor-light),
+        var(--armor-dark)
+    );
+
+    border-bottom: 1cqw solid var(--armor-edge);
+
+}
+
+
+/* =========================================
+   ROBOT PLATFORM
+========================================= */
+
+.robot-platform {
+
+    position: relative;
+
+    width: 85%;
+    height: 6cqw;
+
+    margin: -1cqw auto 0;
+
+    z-index: -1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #68637f,
+        #29243c 70%
+    );
+
+    box-shadow:
+
+        0 1.5cqw 0 #171426,
+
+        0 3cqw 5cqw rgba(0,0,0,0.25);
+
+}
+
+.platform-light {
+
+    position: absolute;
+
+    inset: 12%;
+
+    border-radius: 50%;
+
+    border: 2px solid #a78bfa;
+
+    box-shadow: 0 0 20px #8b5cf6;
+
+}
+
+
+/* =========================================
+   ROBOT CONSTRUCTION
+========================================= */
+
+.lab-ready .robot-part {
+
+    opacity: 0;
+
+}
+
+.lab-ready .face-content,
+.lab-ready .skill-reactor {
+
+    opacity: 0;
+
+}
+
+.lab-running .robot-legs {
+
+    animation: buildFromBottom 0.8s ease-out 0.7s both;
+
+}
+
+.lab-running .robot-waist {
+
+    animation: buildFromBottom 0.7s ease-out 1.3s both;
+
+}
+
+.lab-running .robot-body {
+
+    animation: buildFromTop 0.9s ease-out 1.8s both;
+
+}
+
+.lab-running .robot-neck {
+
+    animation: buildFromTop 0.6s ease-out 2.6s both;
+
+}
+
+.lab-running .robot-head {
+
+    animation: buildFromTop 0.9s ease-out 3s both;
+
+}
+
+.lab-running .robot-antenna {
+
+    animation: buildFromTop 0.6s ease-out 3.7s both;
+
+}
+
+.lab-running .face-content {
+
+    animation: robotPowerOn 0.6s ease-out 4.2s both;
+
+}
+
+.lab-running .face-name {
+
+    animation: revealName 0.9s steps(6) 4.6s both;
+
+}
+
+.lab-running .skill-reactor {
+
+    animation: robotPowerOn 1s ease-out 5.4s both;
+
+}
+
+@keyframes buildFromBottom {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(55px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes buildFromTop {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-65px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes robotPowerOn {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.94);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+@keyframes revealName {
+
+    from {
+
+        clip-path: inset(0 100% 0 0);
+
+    }
+
+    to {
+
+        clip-path: inset(0 0 0 0);
+
+    }
+
+}
+
+
+/* =========================================
+   PAUSE WHEN OUTSIDE VIEWPORT
+========================================= */
+
+.lab-paused .skill-orbit,
+.lab-paused .orbit-content,
+.lab-paused .core-ring,
+.lab-paused .typing-arm-left,
+.lab-paused .typing-arm-right,
+.lab-paused .computer-cursor,
+.lab-paused .stickman-head,
+.lab-paused .energy-pulse {
+
+    animation-play-state: paused !important;
+
+}
+
+
+/* =========================================
+   ADDITIONAL INFORMATION
+========================================= */
+
+.lab-information {
+
+    max-width: 1350px;
+
+    margin: 100px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+.lab-info-card {
+
+    padding: 35px;
+
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    box-shadow: 0 15px 45px var(--shadow);
+
+}
+
+.lab-info-card:hover {
+
+    border-color: var(--border-purple);
+
+}
+
+.lab-info-card > span {
+
+    display: block;
+
+    font-family: var(--mono);
+
+    color: var(--purple-light);
+
+    font-size: 11px;
+
+    letter-spacing: 1.6px;
+
+    margin-bottom: 18px;
+
+}
+
+.lab-info-card h3 {
+
+    font-size: 25px;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 15px;
+
+}
+
+.lab-info-card p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .lab-environment {
+
+        grid-template-columns:
+            minmax(0, 0.8fr)
+            40px
+            minmax(0, 1.2fr);
+
+        min-height: auto;
+
+    }
+
+    .lab-information {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .lab-info-card:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .coder-caption strong {
+
+        font-size: 14px;
+
+    }
+
+    .coder-caption p {
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .robot-lab {
+
+        padding: 90px 5% 80px;
+
+    }
+
+    .lab-heading {
+
+        margin-bottom: 45px;
+
+    }
+
+    .lab-heading h2 {
+
+        font-size: clamp(38px, 10vw, 55px);
+
+    }
+
+    .lab-heading p {
+
+        font-size: 14px;
+
+    }
+
+    .lab-label {
+
+        font-size: 10px;
+
+    }
+
+    .lab-environment {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 20px;
+
+    }
+
+    .coder-workstation {
+
+        width: 78%;
+
+        max-width: 340px;
+
+    }
+
+    .coder-status {
+
+        font-size: 9px;
+
+    }
+
+    .coder-caption {
+
+        margin-top: 5px;
+
+    }
+
+    .coder-caption > span {
+
+        width: 35px;
+        height: 35px;
+
+        font-size: 11px;
+
+    }
+
+    .energy-connection {
+
+        height: 8px;
+
+        width: 60px;
+
+        transform: rotate(90deg);
+
+        margin: 25px 0;
+
+    }
+
+    .robot-station {
+
+        width: 100%;
+
+        max-width: 480px;
+
+    }
+
+    .lab-information {
+
+        grid-template-columns: 1fr;
+
+        margin-top: 70px;
+
+        gap: 15px;
+
+    }
+
+    .lab-info-card {
+
+        padding: 25px;
+
+        border-radius: 20px;
+
+    }
+
+    .lab-info-card h3 {
+
+        font-size: 22px;
+
+    }
+
+    .lab-info-card p {
+
+        font-size: 14px;
+
+    }
+
+    .lab-active .outer-orbit,
+    .lab-active .outer-orbit .orbit-content {
+
+        animation-duration: 55s;
+
+    }
+
+    .lab-active .inner-orbit,
+    .lab-active .inner-orbit .orbit-content {
+
+        animation-duration: 40s;
+
+    }
+
+    .reactor-core {
+
+        box-shadow: 0 0 12px rgba(139,92,246,0.5);
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .robot-lab *,
+    .robot-lab *::before,
+    .robot-lab *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .robot-lab .robot-part,
+    .robot-lab .face-content,
+    .robot-lab .skill-reactor {
+
+        opacity: 1 !important;
+
+    }
+
+    .robot-lab .face-name {
+
+        clip-path: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   STICKMAN INTRODUCTION
+========================================= */
+
+.stickman-introduction {
+
+    position: relative;
+
+    width: 100%;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.stickman-greeting {
+
+    font-family: var(--mono);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    letter-spacing: 5px;
+
+    color: var(--purple-light);
+
+    margin-bottom: 8px;
+
+}
+
+.stickman-introduction h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(65px, 6vw, 105px);
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.075em;
+
+    color: var(--text);
+
+}
+
+.stickman-introduction h3 span {
+
+    color: var(--purple-light);
+
+    text-shadow: 0 0 25px var(--glow);
+
+}
+
+.stickman-role {
+
+    margin-top: 15px;
+
+    font-size: clamp(15px, 1.3vw, 21px);
+
+    font-weight: 500;
+
+    color: var(--muted);
+
+}
+
+
+/* DECORATIVE CONNECTOR */
+
+.intro-connector {
+
+    position: relative;
+
+    width: 1px;
+
+    height: 35px;
+
+    margin: 20px auto 0;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        var(--purple-light)
+    );
+
+}
+
+.intro-connector::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--purple-light);
+
+    box-shadow: 0 0 12px var(--purple);
+
+}
+
+
+/* =========================================
+   ROBOT SKILLS DISPLAY
+========================================= */
+
+.robot-display-title {
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: clamp(12px, 3cqw, 22px);
+
+    font-weight: 500;
+
+    color: #c4b5fd;
+
+    letter-spacing: 0.45cqw;
+
+    margin-top: 1cqw;
+
+}
+
+.robot-display-skills {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 9cqw;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.065em;
+
+    color: #f5f3ff;
+
+    margin: 1cqw 0;
+
+    text-shadow:
+
+        0 0 15px rgba(139,92,246,0.35),
+
+        0 0 30px rgba(139,92,246,0.20);
+
+}
+
+.robot-display-skills span {
+
+    color: #a78bfa;
+
+}
+
+.robot-display-subtitle {
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: clamp(7px, 1.6cqw, 12px);
+
+    letter-spacing: 0.3cqw;
+
+    color: #67e8f9;
+
+    margin-top: 1.5cqw;
+
+}
+
+
+/* =========================================
+   ROBOT DISPLAY TYPING ANIMATION
+========================================= */
+
+.lab-running .robot-display-skills {
+
+    width: fit-content;
+
+    margin: 1cqw auto;
+
+    animation: revealName 0.9s steps(7) 4.6s both;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .stickman-introduction {
+
+        margin-bottom: 20px;
+
+    }
+
+    .stickman-greeting {
+
+        font-size: 11px;
+
+        letter-spacing: 3px;
+
+    }
+
+    .stickman-introduction h3 {
+
+        font-size: 65px;
+
+    }
+
+    .stickman-role {
+
+        font-size: 14px;
+
+        margin-top: 10px;
+
+    }
+
+    .intro-connector {
+
+        height: 25px;
+
+        margin-top: 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   ROBOT LAYOUT FIX
+========================================= */
+
+@media (min-width: 701px) {
+
+    .lab-environment {
+
+        display: grid;
+
+        grid-template-columns: 42% 10% 48%;
+
+        grid-template-rows: auto;
+
+        align-items: center;
+
+        width: 100%;
+
+        max-width: 1400px;
+
+        margin: 0 auto;
+
+    }
+
+    .coder-workstation {
+
+        grid-column: 1;
+        grid-row: 1;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+    .stickman-introduction {
+
+        width: 100%;
+
+        text-align: center;
+
+        margin-bottom: 25px;
+
+    }
+
+    .stickman-role {
+
+        width: 100%;
+
+        text-align: center;
+
+    }
+
+    .coder-svg {
+
+        width: 100%;
+
+        max-width: 500px;
+
+        height: auto;
+
+    }
+
+    .energy-connection {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        width: 100%;
+
+        align-self: center;
+
+    }
+
+    .robot-station {
+
+        grid-column: 3;
+        grid-row: 1;
+
+        width: 100%;
+
+        max-width: 520px;
+
+        justify-self: center;
+
+        align-self: center;
+
+    }
+
+}
+
+
+
+
+/* =========================================
+   SMALLER ROBOT SIZE
+========================================= */
+
+.robot-station {
+
+    width: 100%;
+
+    max-width: 390px;
+
+    justify-self: center;
+
+    align-self: center;
+
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .robot-station {
+
+        max-width: 340px;
+
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .robot-station {
+
+        max-width: 310px;
+
+    }
+
+}   

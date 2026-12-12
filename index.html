@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sabir's developer portfolio featuring artificial intelligence, machine learning and software development projects.">
+
+    <title>Sabir | Developer Portfolio</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="robot.css">
+    <link rel="stylesheet" href="contact.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+            sabir<span>.dev</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#projects">Projects</a>
+
+            <a href="#about">About</a>
+
+            <a href="#contact" id="contact-nav">Contact</a>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch theme">
+
+                <!-- SUN ICON -->
+
+                <svg
+                    class="sun-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="
+                        M12 2V4
+                        M12 20V22
+                        M4.93 4.93L6.34 6.34
+                        M17.66 17.66L19.07 19.07
+                        M2 12H4
+                        M20 12H22
+                        M4.93 19.07L6.34 17.66
+                        M17.66 6.34L19.07 4.93
+                    "/>
+
+                </svg>
+
+                <!-- MOON ICON -->
+
+                <svg
+                    class="moon-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="
+                        M20.985 12.486
+                        A9 9 0 0 1 11.514 3.015
+                        A9 9 0 1 0 20.985 12.486Z
+                    "/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+
+        <!-- =========================================
+     ANIMATED CONTACT SECTION
+========================================= -->
+
+
+
+<!-- MOVING STICKMAN LAYER -->
+
+<div
+    class="walking-character"
+    id="walking-character"
+    aria-hidden="true">
+
+</div>
+
+        <!-- =====================================
+             3D LAPTOP WORKSTATION
+        ====================================== -->
+
+        <section class="journey" id="home">
+
+            <div class="stage">
+
+                <canvas
+                    id="webgl"
+                    aria-hidden="true">
+                </canvas>
+
+
+                <!-- HERO CONTENT -->
+
+                <div class="hero-content">
+
+                    <div class="status">
+
+                        <span class="status-dot"></span>
+
+                        SYSTEM ONLINE
+
+                    </div>
+
+                    <p class="developer-name">
+                        SHAIKH MOHAMMED SABIR MOHAMMED ALI
+                    </p>
+
+                    <h1>
+
+                        Inside my
+                        <br>
+
+                        <span>workstation.</span>
+
+                    </h1>
+
+                    <p class="hero-description">
+
+                        AI &amp; Data Science student passionate
+                        about software engineering, artificial
+                        intelligence and interactive web experiences.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects" class="primary-btn">
+                            Explore Projects ↗
+                        </a>
+
+                        <a href="#about" class="secondary-btn">
+                            About Me
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SCROLL INDICATOR -->
+
+                <div class="scroll-indicator">
+
+                    <div class="mouse">
+                        <span></span>
+                    </div>
+
+                    <p>SCROLL TO ENTER</p>
+
+                </div>
+
+
+                <!-- =====================================
+                     DEVELOPER DASHBOARD
+                ====================================== -->
+
+                <div class="terminal-section dashboard-section" inert>
+
+                    <div class="dashboard-container">
+
+                        <div class="dashboard-header">
+
+                            <div class="dashboard-title">
+
+                                <p>SABIR.DEV / OVERVIEW</p>
+
+                                <h2>
+                                    Developer
+                                    <span>Dashboard.</span>
+                                </h2>
+
+                            </div>
+
+                            <div class="dashboard-status">
+
+                                <span></span>
+
+                                System Online
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-grid">
+
+
+                            <!-- PROFILE CARD -->
+
+                            <article class="dash-card dash-profile">
+
+                                <div class="dash-profile-top">
+
+                                    <div class="dash-avatar">
+                                        S
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Sabir.</h3>
+
+                                        <p>AI & Data Science Student</p>
+
+                                    </div>
+
+                                </div>
+
+                                <h2>
+
+                                    Building intelligent
+                                    <br>
+
+                                    <span>experiences.</span>
+
+                                </h2>
+
+                                <p class="dash-description">
+
+                                    I explore artificial intelligence,
+                                    machine learning and software
+                                    development to build meaningful
+                                    digital products.
+
+                                </p>
+
+                                <a href="#projects" class="dash-button">
+
+                                    View Projects ↗
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- DEVELOPER INFORMATION -->
+
+                            <article class="dash-card dash-information">
+
+                                <div class="dash-card-heading">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7">
+
+                                        <circle cx="12" cy="12" r="9"/>
+
+                                        <path d="M12 11v6M12 7v1"/>
+
+                                    </svg>
+
+                                    <h3>Developer Info</h3>
+
+                                </div>
+
+                                <div class="dash-info-row">
+
+                                    <span>Name</span>
+
+                                    <strong>Shaikh Sabir</strong>
+
+                                </div>
+
+                                <div class="dash-info-row">
+
+                                    <span>Location</span>
+
+                                    <strong>Mumbai, India</strong>
+
+                                </div>
+
+                                <div class="dash-info-row">
+
+                                    <span>Education</span>
+
+                                    <strong>B.Voc AI & DS</strong>
+
+                                </div>
+
+                                <div class="dash-info-row">
+
+                                    <span>Focus</span>
+
+                                    <strong>AI & Software</strong>
+
+                                </div>
+
+                                <div class="dash-info-row">
+
+                                    <span>Status</span>
+
+                                    <strong class="dash-learning">
+                                        Learning & Building
+                                    </strong>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- AI -->
+
+                            <article class="dash-card dash-specialization">
+
+                                <div class="dash-symbol dash-ai">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.6"
+                                         stroke-linecap="round">
+
+                                        <rect x="5" y="5"
+                                              width="14"
+                                              height="14"
+                                              rx="3"/>
+
+                                        <rect x="9" y="9"
+                                              width="6"
+                                              height="6"
+                                              rx="1"/>
+
+                                        <path d="
+                                            M9 2v3
+                                            M15 2v3
+                                            M9 19v3
+                                            M15 19v3
+                                            M2 9h3
+                                            M2 15h3
+                                            M19 9h3
+                                            M19 15h3
+                                        "/>
+
+                                    </svg>
+
+                                </div>
+
+                                <h3>Artificial Intelligence</h3>
+
+                                <p>
+
+                                    Exploring intelligent systems,
+                                    automation and AI-powered applications.
+
+                                </p>
+
+                            </article>
+
+
+                            <!-- DEVELOPMENT -->
+
+                            <article class="dash-card dash-specialization">
+
+                                <div class="dash-symbol dash-code">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <path d="m7 6-6 6 6 6"/>
+
+                                        <path d="m17 6 6 6-6 6"/>
+
+                                        <path d="m14 3-4 18"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <h3>Development</h3>
+
+                                <p>
+
+                                    Building responsive websites,
+                                    software tools and full-stack
+                                    applications.
+
+                                </p>
+
+                            </article>
+
+
+                            <!-- DATA SCIENCE -->
+
+                            <article class="dash-card dash-specialization">
+
+                                <div class="dash-symbol dash-data">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round">
+
+                                        <path d="M3 3v18h18"/>
+
+                                        <path d="M7 16v-5M12 16V6M17 16V9"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <h3>Data Science</h3>
+
+                                <p>
+
+                                    Understanding data, discovering
+                                    patterns and learning predictive
+                                    modelling.
+
+                                </p>
+
+                            </article>
+
+
+                            <!-- TECHNOLOGIES -->
+
+                            <article class="dash-card dash-stack">
+
+                                <div class="dash-card-heading">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linejoin="round">
+
+                                        <path d="m12 3 10 5-10 5L2 8Z"/>
+
+                                        <path d="m2 12 10 5 10-5"/>
+
+                                        <path d="m2 16 10 5 10-5"/>
+
+                                    </svg>
+
+                                    <h3>Core Technologies</h3>
+
+                                </div>
+
+                                <div class="dash-technologies">
+
+                                    <span>Python</span>
+                                    <span>JavaScript</span>
+                                    <span>C++</span>
+                                    <span>Java</span>
+                                    <span>HTML5</span>
+                                    <span>CSS3</span>
+                                    <span>Git</span>
+                                    <span>Supabase</span>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROJECT WORKSTATION
+        ====================================== -->
+
+        <section class="showcase-section" id="projects">
+
+            <div class="showcase-background"></div>
+
+
+            <!-- SECTION HEADING -->
+
+            <div class="showcase-heading">
+
+                <div class="showcase-label">
+
+                    <span></span>
+
+                    PROJECT WORKSPACE
+
+                </div>
+
+                <h2>
+                    My <span>Projects.</span>
+                </h2>
+
+                <p>
+
+                    Switch between tabs and scroll through
+                    my projects inside the monitor.
+
+                </p>
+
+            </div>
+
+
+            <!-- DESKTOP ENVIRONMENT -->
+
+            <div class="desktop-environment">
+
+                <div class="monitor-ambient"></div>
+
+
+                <!-- DESKTOP MONITOR -->
+
+                <div class="desktop-monitor">
+
+                    <div class="monitor-frame">
+
+                        <div class="monitor-camera"></div>
+
+
+                        <!-- MONITOR SCREEN -->
+
+                        <div class="monitor-display monitor-off">
+
+
+                            <!-- POWER ON EFFECT -->
+
+                         <!-- MONITOR STARTUP SCREEN -->
+
+<div class="monitor-startup" aria-hidden="true">
+
+    <!-- SCREEN BACKLIGHT -->
+
+    <div class="startup-glow"></div>
+
+
+    <!-- SABIR BOOT LOGO -->
+
+    <div class="startup-brand">
+
+        <div class="startup-logo">
+
+            sabir<span>.dev</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- SYSTEM LOADING TEXT -->
+
+    <div class="startup-status">
+
+        <span class="startup-status-dot"></span>
+
+        INITIALIZING WORKSPACE...
+
+    </div>
+
+
+    <!-- HORIZONTAL LIGHT -->
+
+    <div class="startup-line"></div>
+
+</div>
+
+
+                            <!-- CHROME BROWSER -->
+
+                            <div class="project-browser" inert>
+
+
+                                <!-- TAB BAR -->
+
+                                <div class="browser-topbar">
+
+                                    <div class="browser-tab-menu"
+                                         aria-hidden="true">
+
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2">
+
+                                            <path d="m6 9 6 6 6-6"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <div
+                                        class="browser-tabs"
+                                        id="browser-tabs"
+                                        role="tablist"
+                                        aria-label="Project previews">
+
+                                    </div>
+
+                                    <div class="browser-plus"
+                                         aria-hidden="true">
+
+                                        +
+
+                                    </div>
+
+                                    <div class="browser-controls"
+                                         aria-hidden="true">
+
+                                        <span>−</span>
+                                        <span>□</span>
+                                        <span>×</span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ADDRESS BAR -->
+
+                                <div class="browser-toolbar">
+
+                                    <div class="browser-navigation"
+                                         aria-hidden="true">
+
+                                        <!-- BACK -->
+
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round">
+
+                                            <path d="M19 12H5"/>
+
+                                            <path d="m12 19-7-7 7-7"/>
+
+                                        </svg>
+
+
+                                        <!-- FORWARD -->
+
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round">
+
+                                            <path d="M5 12h14"/>
+
+                                            <path d="m12 5 7 7-7 7"/>
+
+                                        </svg>
+
+
+                                        <!-- RELOAD -->
+
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round">
+
+                                            <path d="M20 7v5h-5"/>
+
+                                            <path d="M20 12a8 8 0 1 0-2 5"/>
+
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div class="browser-address">
+
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8">
+
+                                            <path d="M4 7h16M4 17h16"/>
+
+                                            <circle cx="9" cy="7" r="3"/>
+
+                                            <circle cx="15" cy="17" r="3"/>
+
+                                        </svg>
+
+                                        <span id="browser-url">
+
+                                            notpacks.vercel.app
+
+                                        </span>
+
+                                        <svg class="browser-star"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.7"
+                                             stroke-linejoin="round">
+
+                                            <path d="
+                                                m12 3 2.8 5.7
+                                                6.2.9-4.5 4.4
+                                                1.1 6.2-5.6-2.9
+                                                -5.6 2.9 1.1-6.2
+                                                L3 9.6l6.2-.9Z
+                                            "/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <div class="browser-profile"
+                                         aria-hidden="true">
+
+                                        S
+
+                                    </div>
+
+                                    <div class="browser-menu"
+                                         aria-hidden="true">
+
+                                        ⋮
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- PROJECT SCREENSHOTS -->
+
+                                <div
+                                    class="browser-content"
+                                    id="browser-content">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTTOM BEZEL -->
+
+                        <div class="monitor-chin">
+
+                            <div class="monitor-brand">
+
+                                sabir<span>.dev</span>
+
+                            </div>
+
+                            <div class="monitor-power"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MONITOR STAND -->
+
+                    <div class="monitor-neck"></div>
+
+                    <div class="monitor-base"></div>
+
+                </div>
+
+
+                <!-- DESK -->
+
+                <div class="showcase-desk">
+
+                    <div class="desk-reflection"></div>
+
+                    <div class="desk-led"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONITOR INFORMATION -->
+
+            <div class="showcase-information">
+
+                <div class="showcase-instruction">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="6" y="2"
+                              width="12"
+                              height="20"
+                              rx="6"/>
+
+                        <path d="M12 6v5"/>
+
+                    </svg>
+
+                    <span>
+                        Scroll to explore · Click to visit ↗
+                    </span>
+
+                </div>
+
+                <div class="showcase-counter">
+
+                    <span id="current-project">01</span>
+
+                    <span class="counter-divider">/</span>
+
+                    <span id="total-projects">02</span>
+
+                </div>
+
+                <div class="preview-badge">
+
+                    <span></span>
+
+                    PROJECT PREVIEW
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT SECTION
+        ====================================== -->
+
+       <!-- =========================================
+     ROBOTICS LAB — ABOUT & SKILLS
+========================================= -->
+
+<section class="robot-lab" id="about">
+
+    <div class="lab-grid"></div>
+
+    <div class="lab-ambient"></div>
+
+
+    <!-- SECTION HEADING -->
+
+    <div class="lab-heading">
+
+        <div class="lab-label">
+
+            <span></span>
+
+            DEVELOPER LAB
+
+        </div>
+
+        <h2>
+
+            The mind behind
+            <span>the machine.</span>
+
+        </h2>
+
+        <p>
+
+            A little code, a lot of curiosity,
+            and a machine powered by everything I learn.
+
+        </p>
+
+    </div>
+
+
+    <!-- MAIN LABORATORY -->
+
+    <div class="lab-environment" id="robot-laboratory">
+
+
+        <!-- =====================================
+             STICKMAN WORKSTATION
+        ====================================== -->
+
+        <div class="coder-workstation">
+
+            <div class="stickman-introduction">
+
+    <p class="stickman-greeting">
+        HELLO, I'M
+    </p>
+
+    <h3>
+        SABIR<span>.</span>
+    </h3>
+
+    <p class="stickman-role">
+        AI & Data Science Student
+    </p>
+
+    <div class="intro-connector"></div>
+
+</div>
+
+            <div class="coder-status">
+
+                <span></span>
+
+                <p id="coding-status">WORKSTATION READY</p>
+
+            </div>
+
+
+            <svg
+                class="coder-svg"
+                viewBox="0 0 500 440"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Stickman developer coding at a computer"
+                role="img">
+
+                <defs>
+
+                    <linearGradient id="deskGradient"
+                                    x1="0%" y1="0%"
+                                    x2="0%" y2="100%">
+
+                        <stop offset="0%" stop-color="#77738e"/>
+
+                        <stop offset="100%" stop-color="#302d42"/>
+
+                    </linearGradient>
+
+                    <linearGradient id="screenGradient"
+                                    x1="0%" y1="0%"
+                                    x2="100%" y2="100%">
+
+                        <stop offset="0%" stop-color="#171328"/>
+
+                        <stop offset="100%" stop-color="#080b17"/>
+
+                    </linearGradient>
+
+                </defs>
+
+
+                <!-- FLOOR SHADOW -->
+
+                <ellipse cx="245" cy="406"
+                         rx="220" ry="17"
+                         fill="#8b5cf6"
+                         opacity="0.12"/>
+
+
+                <!-- CHAIR -->
+
+                <g class="coder-chair">
+
+                    <rect x="66" y="185"
+                          width="23" height="126"
+                          rx="11"
+                          fill="#524d6d"/>
+
+                    <rect x="65" y="290"
+                          width="142" height="24"
+                          rx="12"
+                          fill="#625b82"/>
+
+                    <rect x="124" y="311"
+                          width="15" height="70"
+                          rx="5"
+                          fill="#77718b"/>
+
+                    <path d="M79 387H185"
+                          stroke="#77718b"
+                          stroke-width="11"
+                          stroke-linecap="round"/>
+
+                    <circle cx="83" cy="399"
+                            r="9"
+                            fill="#56516a"/>
+
+                    <circle cx="181" cy="399"
+                            r="9"
+                            fill="#56516a"/>
+
+                </g>
+
+
+                <!-- STICKMAN -->
+
+                <g class="stickman"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="10"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+
+                    <!-- HEAD -->
+
+                    <g class="stickman-head">
+
+                        <circle cx="151" cy="116"
+                                r="42"
+                                class="stickman-face"/>
+
+                        <!-- EYES -->
+
+                        <path d="M164 108v7"
+                              stroke-width="5"/>
+
+                        <path d="M180 108v7"
+                              stroke-width="5"/>
+
+                        <!-- SMILE -->
+
+                        <path d="M162 131Q172 139 181 129"
+                              stroke-width="4"/>
+
+                        <!-- HEADPHONES -->
+
+                        <path d="M111 118C95 45 195 44 193 111"
+                              stroke="#a78bfa"
+                              stroke-width="7"/>
+
+                        <rect x="102" y="105"
+                              width="17" height="32"
+                              rx="7"
+                              fill="#8b5cf6"
+                              stroke="none"/>
+
+                        <path d="M110 136Q110 151 139 151"
+                              stroke="#a78bfa"
+                              stroke-width="4"/>
+
+                    </g>
+
+
+                    <!-- BODY -->
+
+                    <path d="M151 159Q128 212 144 286"/>
+
+                    <!-- LEGS -->
+
+                    <path d="M144 286L214 296L229 381L253 381"/>
+
+                    <path d="M144 286L177 325L163 388L185 388"/>
+
+
+                    <!-- LEFT ARM -->
+
+                    <g class="typing-arm-left">
+
+                        <path d="M145 186L182 230L260 252"/>
+
+                        <circle cx="262" cy="252"
+                                r="6"
+                                fill="currentColor"
+                                stroke="none"/>
+
+                    </g>
+
+
+                    <!-- RIGHT ARM -->
+
+                    <g class="typing-arm-right">
+
+                        <path d="M145 190L206 211L287 248"/>
+
+                        <circle cx="287" cy="248"
+                                r="6"
+                                fill="currentColor"
+                                stroke="none"/>
+
+                    </g>
+
+                </g>
+
+
+                <!-- DESK -->
+
+                <rect x="215" y="265"
+                      width="265" height="18"
+                      rx="4"
+                      fill="url(#deskGradient)"/>
+
+                <rect x="235" y="283"
+                      width="13" height="117"
+                      rx="3"
+                      fill="#58536a"/>
+
+                <rect x="447" y="283"
+                      width="13" height="117"
+                      rx="3"
+                      fill="#58536a"/>
+
+                <rect x="220" y="280"
+                      width="255" height="2"
+                      fill="#a78bfa"/>
+
+
+                <!-- KEYBOARD -->
+
+                <rect x="246" y="255"
+                      width="88" height="9"
+                      rx="3"
+                      fill="#74708c"/>
+
+                <path d="M252 258H325"
+                      stroke="#b8a4ff"
+                      stroke-width="2"
+                      stroke-dasharray="5 3"/>
+
+
+                <!-- MONITOR STAND -->
+
+                <rect x="383" y="216"
+                      width="12" height="40"
+                      fill="#77738b"/>
+
+                <rect x="356" y="254"
+                      width="67" height="9"
+                      rx="3"
+                      fill="#77738b"/>
+
+
+                <!-- COMPUTER -->
+
+                <rect x="294" y="87"
+                      width="185" height="140"
+                      rx="10"
+                      fill="#373346"/>
+
+                <rect x="300" y="93"
+                      width="173" height="124"
+                      rx="6"
+                      fill="url(#screenGradient)"/>
+
+
+                <!-- COMPUTER TOP BAR -->
+
+                <circle cx="311" cy="103" r="2.5" fill="#fb7185"/>
+                <circle cx="320" cy="103" r="2.5" fill="#fbbf24"/>
+                <circle cx="329" cy="103" r="2.5" fill="#34d399"/>
+
+
+                <!-- CODE -->
+
+                <g class="computer-code"
+                   font-family="monospace"
+                   font-size="8.5">
+
+                    <text x="310" y="121" fill="#c4b5fd">
+                        const sabir = new Robot();
+                    </text>
+
+                    <text x="310" y="136" fill="#7dd3fc">
+                        sabir.initialize();
+                    </text>
+
+                    <text x="310" y="151" fill="#86efac">
+                        sabir.loadSkills();
+                    </text>
+
+                    <text x="310" y="166" fill="#f9a8d4">
+                        sabir.buildFuture();
+                    </text>
+
+                    <text x="310" y="181" fill="#c4b5fd">
+                        sabir.activate();
+                    </text>
+
+                    <text x="310" y="201"
+                          fill="#34d399"
+                          id="svg-build-status">
+                        &gt; READY
+                    </text>
+
+                </g>
+
+
+                <!-- COMPUTER CURSOR -->
+
+                <rect class="computer-cursor"
+                      x="455" y="193"
+                      width="4" height="9"
+                      fill="#a78bfa"/>
+
+
+                <!-- MONITOR POWER -->
+
+                <circle cx="465" cy="222"
+                        r="2"
+                        fill="#a78bfa"/>
+
+            </svg>
+
+
+            <!-- WORKSTATION LABEL -->
+
+            <div class="coder-caption">
+
+                <span>01</span>
+
+                <div>
+
+                    <strong>Developer Workstation</strong>
+
+                    <p>sabir@localhost</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+
+
+        <!-- STICKMAN INTRODUCTION -->
+
+
+
+
+        <!-- =====================================
+             ENERGY CONNECTION
+        ====================================== -->
+
+        <div class="energy-connection" aria-hidden="true">
+
+            <div class="energy-wire"></div>
+
+            <div class="energy-pulse"></div>
+
+            <div class="energy-node"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             ROBOT
+        ====================================== -->
+
+        <div class="robot-station">
+
+            <div class="robot">
+
+                <!-- ANTENNA -->
+
+                <div class="robot-antenna robot-part">
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- ROBOT HEAD -->
+
+                <div class="robot-head robot-part">
+
+                    <div class="robot-ear left-ear"></div>
+
+                    <div class="robot-ear right-ear"></div>
+
+
+                    <!-- FACE DISPLAY -->
+
+                    <div class="robot-face">
+
+                        <div class="face-grid"></div>
+
+                       <div class="face-content">
+
+    <div class="face-status">
+
+        <span></span>
+
+        SYSTEM ONLINE
+
+    </div>
+
+    <p class="robot-display-title">
+
+        SABIR'S
+
+    </p>
+
+    <h3 class="robot-display-skills">
+
+        SKILLS<span>.</span>
+
+    </h3>
+
+    <p class="robot-display-subtitle">
+
+        TECHNOLOGY MATRIX
+
+    </p>
+
+</div>
+
+                    </div>
+
+                    <div class="head-indicators">
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NECK -->
+
+                <div class="robot-neck robot-part">
+
+                    <i></i>
+                    <i></i>
+                    <i></i>
+
+                </div>
+
+
+                <!-- ROBOT BODY -->
+
+                <div class="robot-body robot-part">
+
+
+                    <!-- LEFT ARM -->
+
+                    <div class="robot-arm robot-arm-left">
+
+                        <div class="robot-shoulder"></div>
+
+                        <div class="robot-upper-arm"></div>
+
+                        <div class="robot-elbow"></div>
+
+                        <div class="robot-forearm"></div>
+
+                        <div class="robot-hand">
+
+                            <i></i>
+                            <i></i>
+                            <i></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT ARM -->
+
+                    <div class="robot-arm robot-arm-right">
+
+                        <div class="robot-shoulder"></div>
+
+                        <div class="robot-upper-arm"></div>
+
+                        <div class="robot-elbow"></div>
+
+                        <div class="robot-forearm"></div>
+
+                        <div class="robot-hand">
+
+                            <i></i>
+                            <i></i>
+                            <i></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHEST -->
+
+                    <div class="robot-chest">
+
+                        <div class="chest-header">
+
+                            <span>SBR–01</span>
+
+                            <span>SKILL MATRIX</span>
+
+                        </div>
+
+
+                        <!-- SKILL REACTOR -->
+
+                        <div class="skill-reactor" id="skills-list">
+
+                            <!-- ORBIT PATHS -->
+
+                            <div class="orbit-path outer-path"></div>
+
+                            <div class="orbit-path inner-path"></div>
+
+
+                            <!-- CORE -->
+
+                            <div class="reactor-core">
+
+                                <div class="core-ring ring-one"></div>
+
+                                <div class="core-ring ring-two"></div>
+
+                                <div class="core-ring ring-three"></div>
+
+                                <div class="core-center">
+
+                                    <svg viewBox="0 0 60 60"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2">
+
+                                        <path d="M30 5 54 18V43L30 56 6 43V18Z"/>
+
+                                        <path d="M30 14 46 23V39L30 48 14 39V23Z"/>
+
+                                        <circle cx="30"
+                                                cy="31"
+                                                r="7"
+                                                fill="currentColor"/>
+
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INNER TECHNOLOGIES -->
+
+                            <div class="skill-orbit inner-orbit"
+                                 id="inner-orbit">
+                            </div>
+
+
+                            <!-- OUTER TECHNOLOGIES -->
+
+                            <div class="skill-orbit outer-orbit"
+                                 id="outer-orbit">
+                            </div>
+
+                        </div>
+
+
+                        <!-- CHEST FOOTER -->
+
+                        <div class="chest-footer">
+
+                            <div class="chest-bars">
+
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+
+                            </div>
+
+                            <span>CORE ACTIVE</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WAIST -->
+
+                <div class="robot-waist robot-part">
+
+                    <i></i>
+                    <i></i>
+                    <i></i>
+
+                </div>
+
+
+                <!-- LEGS -->
+
+                <div class="robot-legs robot-part">
+
+                    <div class="robot-leg">
+
+                        <div class="robot-knee"></div>
+
+                        <div class="robot-shin"></div>
+
+                        <div class="robot-foot"></div>
+
+                    </div>
+
+                    <div class="robot-leg">
+
+                        <div class="robot-knee"></div>
+
+                        <div class="robot-shin"></div>
+
+                        <div class="robot-foot"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROBOT PLATFORM -->
+
+            <div class="robot-platform">
+
+                <div class="platform-light"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         DEVELOPER DETAILS
+    ====================================== -->
+
+    <div class="lab-information">
+
+        <div class="lab-info-card">
+
+            <span>01 / IDENTITY</span>
+
+            <h3>Shaikh Mohammed Sabir</h3>
+
+            <p>
+
+                A developer based in Mumbra, India,
+                passionate about intelligent systems
+                and interactive software.
+
+            </p>
+
+        </div>
+
+        <div class="lab-info-card">
+
+            <span>02 / EDUCATION</span>
+
+            <h3>AI & Data Science</h3>
+
+            <p>
+
+                Pursuing B.Voc in Artificial Intelligence
+                and Data Science at Nexcore Institute
+                of Technology.
+
+            </p>
+
+        </div>
+
+        <div class="lab-info-card">
+
+            <span>03 / MISSION</span>
+
+            <h3>Learn. Build. Improve.</h3>
+
+            <p>
+
+                My goal is to become a skilled software
+                engineer who solves real-world problems
+                through technology.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FINAL CONTACT SECTION
+========================================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-background"></div>
+
+    <div class="contact-container">
+
+
+        <!-- HEADING -->
+
+        <div class="contact-heading">
+
+            <div class="contact-label">
+
+                <span></span>
+
+                COMMUNICATION PORT
+
+            </div>
+
+            <h2>
+
+                Let's <span>connect.</span>
+
+            </h2>
+
+            <p>
+
+                Have a question, an opportunity or an idea?
+                Choose a way to reach me.
+
+            </p>
+
+        </div>
+
+
+        <!-- CONTACT BUTTONS -->
+
+        <div class="contact-buttons">
+
+
+            <!-- EMAIL -->
+
+            <a
+                href="mailto:sabirshaikh.2kk7@gmail.com"
+                class="contact-card"
+                data-contact="email">
+
+                <div class="contact-icon email-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="14"
+                            rx="3"/>
+
+                        <path d="m3 7 9 6 9-6"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="contact-details">
+
+                    <span class="contact-type">
+                        EMAIL
+                    </span>
+
+                    <h3>
+                        sabirshaikh.2kk7@gmail.com
+                    </h3>
+
+                    <p>
+                        Send me an email
+                    </p>
+
+                </div>
+
+                <div class="contact-arrow">
+                    ↗
+                </div>
+
+            </a>
+
+
+            <!-- WHATSAPP -->
+
+            <a
+                href="https://wa.me/919326968135"
+                class="contact-card"
+                data-contact="whatsapp">
+
+                <div class="contact-icon whatsapp-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="
+                            M21 11.5
+                            a9 9 0 0 1-13.3 7.9
+                            L3 21l1.6-4.7
+                            A9 9 0 1 1 21 11.5Z
+                        "/>
+
+                        <path d="
+                            M8 7.5
+                            c.5-.5 1-.3 1.3.3
+                            l1 2
+                            c.2.4.1.7-.2 1
+                            l-.7.7
+                            c.8 1.6 1.8 2.6 3.4 3.4
+                            l.7-.7
+                            c.3-.3.6-.4 1-.2
+                            l2 1
+                            c.6.3.8.8.3 1.3
+                            -1.1 1.1-2.5 1.1-4.6.1
+                            -2.4-1.2-4-2.8-5.2-5.2
+                            C6 10 6.9 8.6 8 7.5Z
+                        "/>
+
+                    </svg>
+
+                </div>
+
+                <div class="contact-details">
+
+                    <span class="contact-type">
+                        WHATSAPP
+                    </span>
+
+                    <h3>
+                        +91 9326968135
+                    </h3>
+
+                    <p>
+                        Tap to start a conversation
+                    </p>
+
+                </div>
+
+                <div class="contact-arrow">
+                    ↗
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- CONNECTION STATUS -->
+
+        <div class="connection-status">
+
+            <span></span>
+
+            <p id="connection-message"
+               role="status">
+
+                READY TO CONNECT
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Sabir.dev</p>
+
+        <a href="#home">
+            Back to workstation ↑
+        </a>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="script.js"></script>
+
+    <script type="module" src="showcase.js"></script>
+
+    <script type="module" src="robot.js"></script>
+
+    <script type="module" src="contact.js"></script>
+    
+
+</body>
+
+</html>
